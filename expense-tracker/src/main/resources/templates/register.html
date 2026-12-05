@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Your Vault</title>
+
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+
+<body>
+
+<div class="register-page">
+
+    <!-- LEFT SIDE -->
+
+    <div class="left-side">
+
+        <div class="logo">
+            <div class="logo-box">◆</div>
+
+            <div>
+                <h2>Expense<span>Tracker</span></h2>
+                <p>TRACK • MANAGE • SAVE</p>
+            </div>
+        </div>
+
+
+        <div class="intro">
+
+            <h1>
+                Unlock Your
+                <span>Financial Freedom</span>
+            </h1>
+
+            <p>
+                Create your personal financial vault and
+                take control of your expenses.
+            </p>
+
+        </div>
+
+
+        <!-- VAULT -->
+
+        <div class="vault-container">
+
+            <div class="vault-glow"></div>
+
+            <div class="vault" id="vault">
+
+                <div class="vault-door">
+
+                    <div class="vault-circle">
+
+                        <div id="vaultLock">
+                            🔒
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="vault-handle"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEATURES -->
+
+        <div class="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🛡
+                </div>
+
+                <h3>Secure</h3>
+
+                <p>
+                    Keep your financial information safe.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>Track</h3>
+
+                <p>
+                    Monitor your expenses easily.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h3>Save</h3>
+
+                <p>
+                    Build better financial habits.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right-side">
+
+        <div class="form-card">
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+
+            <div class="form-title">
+
+                <div class="title-icon">
+                    🔐
+                </div>
+
+                <div>
+
+                    <h1>Create Your Vault</h1>
+
+                    <p>
+                        Your personal expense space starts here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="registerForm" action="/register" method="post">
+
+                <!-- NAME -->
+
+                <div class="input-group">
+
+                    <span>👤</span>
+
+                    <div>
+
+                        <label>Full Name</label>
+
+                        <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- USERNAME -->
+
+                <div class="input-group">
+
+                    <span>@</span>
+
+                    <div>
+
+                        <label>Username</label>
+
+                        <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Choose a username"
+                                required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <span>✉</span>
+
+                    <div>
+
+                        <label>Email</label>
+
+                        <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <span>🔒</span>
+
+                    <div>
+
+                        <label>Password</label>
+
+                        <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                        >
+
+                    </div>
+
+                    <button
+                            type="button"
+                            class="eye"
+                            onclick="showPassword('password', this)"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="input-group">
+
+                    <span>🔒</span>
+
+                    <div>
+
+                        <label>Confirm Password</label>
+
+                        <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Re-enter your password"
+                                required
+                        >
+
+                    </div>
+
+                    <button
+                            type="button"
+                            class="eye"
+                            onclick="showPassword('confirmPassword', this)"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+
+                <div
+                        id="registerMessage"
+                        class="message"
+                        th:if="${error}"
+                        th:text="${error}"
+                ></div>
+
+
+                <!-- SECURITY -->
+
+                <div class="security">
+
+                    <div class="security-icon">
+                        🛡
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Your information is safe
+                        </strong>
+
+                        <p>
+                            Your account information stays private.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                        type="submit"
+                        class="unlock-button"
+                        id="registerButton"
+                >
+
+                    🔒 Create My Vault
+
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+
+            <div class="bottom-text">
+
+                🛡 Secure
+                <span>•</span>
+                🔒 Private
+                <span>•</span>
+                ✓ Always Yours
+
+            </div>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="status">
+
+            <h3>VAULT STATUS</h3>
+
+            <div class="status-item active">
+
+                <div>01</div>
+
+                <span>
+                    Account Details
+                </span>
+
+            </div>
+
+
+            <div class="status-line"></div>
+
+
+            <div class="status-item">
+
+                <div>02</div>
+
+                <span>
+                    Secure Details
+                </span>
+
+            </div>
+
+
+            <div class="status-line"></div>
+
+
+            <div
+                    class="status-item"
+                    id="vaultStatus"
+            >
+
+                <div>03</div>
+
+                <span>
+                    Vault Locked
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/js/register.js"></script>
+
+</body>
+</html>

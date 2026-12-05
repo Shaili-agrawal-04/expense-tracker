@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | ExpenseTracker</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+
+<body>
+
+<div class="login-page">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-box">
+            ◆
+        </div>
+
+        <div>
+
+            <h2>
+                Expense<span>Tracker</span>
+            </h2>
+
+            <p>
+                TRACK • MANAGE • SAVE
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN CARD -->
+
+    <div class="login-card">
+
+
+        <div class="vault-icon" id="vaultIcon">
+
+            <div class="vault-ring">
+
+                🔒
+
+            </div>
+
+        </div>
+
+
+        <h1>
+            Welcome Back
+        </h1>
+
+
+        <p class="subtitle">
+            Unlock your personal financial vault.
+        </p>
+
+
+        <form id="loginForm" action="/login" method="post">
+
+
+            <!-- USERNAME -->
+
+            <div class="input-group">
+
+                <span>👤</span>
+
+                <div>
+
+                    <label>
+                        Username or Email
+                    </label>
+
+                    <input
+                            type="text"
+                            id="loginUsername"
+                            name="username"
+                            placeholder="Enter username or email"
+                            required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-group">
+
+                <span>🔒</span>
+
+                <div>
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                    >
+
+                </div>
+
+
+                <button
+                        type="button"
+                        class="eye"
+                        onclick="showPassword('loginPassword', this)"
+                >
+                    👁
+                </button>
+
+            </div>
+
+
+            <div
+                    id="loginMessage"
+                    class="message"
+            ></div>
+
+
+            <button
+                    type="button"
+                    class="unlock-button"
+                    id="loginButton"
+            >
+
+                🔒 Unlock My Vault
+
+                <span>→</span>
+
+            </button>
+
+        </form>
+
+
+        <div class="create-account">
+
+            Don't have an account?
+
+            <a href="/register">
+                Create Your Vault
+            </a>
+
+        </div>
+
+
+        <div class="security">
+
+            🛡 Secure
+            <span>•</span>
+
+            🔒 Private
+            <span>•</span>
+
+            ✓ Always Yours
+
+        </div>
+
+    </div>
+
+
+    <!-- STEPS -->
+
+    <div class="steps">
+
+        <div class="step active">
+
+            <div>01</div>
+
+            <span>Account</span>
+
+        </div>
+
+
+        <div class="line"></div>
+
+
+        <div class="step">
+
+            <div>02</div>
+
+            <span>Verification</span>
+
+        </div>
+
+
+        <div class="line"></div>
+
+
+        <div class="step">
+
+            <div>03</div>
+
+            <span>Unlocked</span>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script th:src="@{/js/login.js}"></script>
+
+</body>
+</html>

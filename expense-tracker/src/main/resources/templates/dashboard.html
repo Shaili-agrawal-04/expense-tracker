@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseTracker - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">◆</div>
+
+            <div>
+                <h2>Expense<span>Tracker</span></h2>
+                <small>YOUR MONEY VAULT</small>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="#" class="nav-item active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>⇄</span>
+                Transactions
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>▥</span>
+                Analytics
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◎</span>
+                Goals
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="vault-status">
+                <div class="vault-icon">🔒</div>
+
+                <div>
+                    <strong>Vault Unlocked</strong>
+                    <small>Your finances are secure</small>
+                </div>
+            </div>
+
+
+            <button id="logoutButton" class="logout-button">
+                ⇥ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="top-header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your financial vault</p>
+            </div>
+
+
+            <div class="profile">
+
+                <div class="profile-icon">
+                    👤
+                </div>
+
+                <div>
+                    <strong id="userName">User</strong>
+                    <small>Vault Owner</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= BALANCE ================= -->
+
+        <section class="balance-card">
+
+            <div>
+
+                <p>Total Balance</p>
+
+                <h2 id="balance">₹0</h2>
+
+                <span>Your current financial balance</span>
+
+            </div>
+
+            <div class="balance-icon">
+                ₹
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="stats">
+
+            <!-- Income -->
+
+            <div class="stat-card income-card">
+
+                <div class="stat-icon income-icon">
+                    ↑
+                </div>
+
+                <p>INCOME</p>
+
+                <h2 id="income">₹0</h2>
+
+                <span>This month</span>
+
+            </div>
+
+
+            <!-- Expenses -->
+
+            <div class="stat-card expense-card">
+
+                <div class="stat-icon expense-icon">
+                    ↓
+                </div>
+
+                <p>EXPENSES</p>
+
+                <h2 id="expense">₹0</h2>
+
+                <span>This month</span>
+
+            </div>
+
+
+            <!-- Savings -->
+
+            <div class="stat-card savings-card">
+
+                <div class="stat-icon savings-icon">
+                    🎯
+                </div>
+
+                <p>SAVINGS</p>
+
+                <h2 id="savings">₹0</h2>
+
+                <span>This month</span>
+
+            </div>
+
+
+            <!-- Transactions -->
+
+            <div class="stat-card balance-stat-card">
+
+                <div class="stat-icon balance-stat-icon">
+                    ₹
+                </div>
+
+                <p>BALANCE</p>
+
+                <h2 id="currentBalance">₹0</h2>
+
+                <span>Current balance</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTENT GRID ================= -->
+
+        <section class="content-grid">
+
+
+            <!-- Spending Overview -->
+
+            <div class="panel spending-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Spending Overview</h2>
+                        <p>Your spending categories</p>
+                    </div>
+
+                    <select id="monthFilter">
+                        <option>This Month</option>
+                    </select>
+
+                </div>
+
+
+                <div class="spending-content">
+
+                    <div class="donut-container">
+
+                        <div class="donut">
+
+                            <div class="donut-center">
+
+                                <strong id="totalSpent">
+                                    ₹0
+                                </strong>
+
+                                <span>Spent</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="categories">
+
+                        <div class="category">
+                            <span class="dot food"></span>
+                            <span>Food</span>
+                            <strong id="foodPercent">0%</strong>
+                        </div>
+
+                        <div class="category">
+                            <span class="dot shopping"></span>
+                            <span>Shopping</span>
+                            <strong id="shoppingPercent">0%</strong>
+                        </div>
+
+                        <div class="category">
+                            <span class="dot travel"></span>
+                            <span>Travel</span>
+                            <strong id="travelPercent">0%</strong>
+                        </div>
+
+                        <div class="category">
+                            <span class="dot bills"></span>
+                            <span>Bills</span>
+                            <strong id="billsPercent">0%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Recent Transactions -->
+
+            <div class="panel transaction-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Your latest activity</p>
+                    </div>
+
+                    <a href="#">View All →</a>
+
+                </div>
+
+
+                <div id="transactionList" class="transaction-list">
+
+                    <!-- JavaScript will add transactions here -->
+
+                </div>
+
+
+                <button id="addExpenseButton" class="add-expense-button">
+                    + Add Expense
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOTTOM ACTION ================= -->
+
+        <section class="bottom-banner">
+
+            <div class="banner-left">
+
+                <div class="banner-icon">
+                    ✨
+                </div>
+
+                <div>
+
+                    <h3>Keep your financial vault healthy</h3>
+
+                    <p>
+                        Track your income and expenses regularly
+                        to understand your spending.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="banner-buttons">
+
+                <button id="addIncomeButton" class="add-income-button">
+                    ↑ &nbsp; Add Income
+                </button>
+
+                <button id="addExpenseButton2" class="add-expense-button">
+                    ↓ &nbsp; Add Expense
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- ADD TRANSACTION MODAL -->
+<!-- ================================================= -->
+
+<div id="transactionModal" class="modal">
+
+    <div class="modal-box">
+
+        <button id="closeModal" class="close-button">
+            ×
+        </button>
+
+
+        <h2 id="modalTitle">
+            Add Expense
+        </h2>
+
+
+        <!-- Category -->
+
+        <label for="category">
+            Category
+        </label>
+
+        <select id="category">
+
+            <option value="">
+                Select Category
+            </option>
+
+            <!-- Expense categories -->
+
+            <option value="Food">
+                🍴 Food
+            </option>
+
+            <option value="Shopping">
+                🛍 Shopping
+            </option>
+
+            <option value="Travel">
+                ✈ Travel
+            </option>
+
+            <option value="Bills">
+                📄 Bills
+            </option>
+
+        </select>
+
+
+        <!-- Income Category -->
+
+        <select id="incomeCategory" class="hidden">
+
+            <option value="">
+                Select Category
+            </option>
+
+            <option value="Salary">
+                💼 Salary
+            </option>
+
+            <option value="Freelance">
+                💻 Freelance
+            </option>
+
+            <option value="Business">
+                🏢 Business
+            </option>
+
+            <option value="Other Income">
+                💰 Other Income
+            </option>
+
+        </select>
+
+
+        <!-- Amount -->
+
+        <label for="amount">
+            Amount
+        </label>
+
+        <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+                min="1"
+        >
+
+
+        <!-- Description -->
+
+        <label for="description">
+            Description
+        </label>
+
+        <textarea
+                id="description"
+                placeholder="Enter description"
+                rows="3"
+        ></textarea>
+
+
+        <button id="saveTransaction" class="save-button">
+            Add Expense
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>
