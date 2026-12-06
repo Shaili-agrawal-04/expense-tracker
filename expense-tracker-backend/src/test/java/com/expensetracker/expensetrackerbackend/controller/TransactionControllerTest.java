@@ -33,4 +33,24 @@ class TransactionControllerTest {
 
         verify(transactionService).getAllTransactions();
     }
+    @Test
+    void createTransactionTest() throws Exception {
+
+        when(transactionService.saveTransaction(any(Transaction.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        mockMvc.perform(post("/api/transactions")
+                        .contentType("application/json")
+                        .content("""
+                            {
+                                "amount": 500,
+                                "description": "Test expense"
+                            }
+                            """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.amount").value(500))
+                .andExpect(jsonPath("$.description").value("Test expense"));
+
+        verify(transactionService).saveTransaction(any(Transaction.class));
+    }
 }
