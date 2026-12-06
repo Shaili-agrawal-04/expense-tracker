@@ -53,4 +53,14 @@ class TransactionControllerTest {
 
         verify(transactionService).saveTransaction(any(Transaction.class));
     }
+    @Test
+    void deleteTransactionTest() throws Exception {
+
+        doNothing().when(transactionService).deleteTransaction(1L);
+
+        mockMvc.perform(delete("/api/transactions/1"))
+                .andExpect(status().isOk());
+
+        verify(transactionService).deleteTransaction(1L);
+    }
 }
