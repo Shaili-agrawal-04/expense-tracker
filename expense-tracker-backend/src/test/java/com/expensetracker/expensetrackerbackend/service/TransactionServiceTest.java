@@ -38,4 +38,21 @@ class TransactionServiceTest {
 
         verify(transactionRepository).save(transaction);
     }
+    @Test
+    void getAllTransactionsTest() {
+
+        Transaction transaction = new Transaction();
+        transaction.setAmount(new BigDecimal("750"));
+
+        when(transactionRepository.findAll())
+                .thenReturn(java.util.List.of(transaction));
+
+        java.util.List<Transaction> result =
+                transactionService.getAllTransactions();
+
+        assertEquals(1, result.size());
+        assertEquals(new BigDecimal("750"), result.get(0).getAmount());
+
+        verify(transactionRepository).findAll();
+    }
 }
