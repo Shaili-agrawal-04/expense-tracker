@@ -117,4 +117,22 @@ class TransactionControllerTest {
 
         verifyNoInteractions(transactionService);
     }
+    @Test
+    void getAllTransactionsWithDataTest() throws Exception {
+
+        Transaction transaction = new Transaction();
+        transaction.setAmount(new java.math.BigDecimal("500"));
+        transaction.setDescription("Food expense");
+
+        when(transactionService.getAllTransactions())
+                .thenReturn(java.util.Collections.singletonList(transaction));
+
+        mockMvc.perform(get("/api/transactions"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].amount").value(500))
+                .andExpect(jsonPath("$[0].description").value("Food expense"));
+
+        verify(transactionService).getAllTransactions();
+    }
 }
