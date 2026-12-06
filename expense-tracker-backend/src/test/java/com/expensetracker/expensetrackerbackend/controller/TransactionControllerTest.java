@@ -63,4 +63,26 @@ class TransactionControllerTest {
 
         verify(transactionService).deleteTransaction(1L);
     }
+    @Test
+    void updateTransactionTest() throws Exception {
+
+        when(transactionService.updateTransaction(
+                eq(1L), any(Transaction.class)))
+                .thenAnswer(invocation -> invocation.getArgument(1));
+
+        mockMvc.perform(put("/api/transactions/1")
+                        .contentType("application/json")
+                        .content("""
+                            {
+                                "amount": 750,
+                                "description": "Updated expense"
+                            }
+                            """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.amount").value(750))
+                .andExpect(jsonPath("$.description").value("Updated expense"));
+
+        verify(transactionService).updateTransaction(
+                eq(1L), any(Transaction.class));
+    }
 }
