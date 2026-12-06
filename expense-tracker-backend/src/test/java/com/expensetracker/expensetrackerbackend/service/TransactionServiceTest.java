@@ -64,4 +64,30 @@ class TransactionServiceTest {
 
         verify(transactionRepository).deleteById(transactionId);
     }
+    @Test
+    void updateTransactionTest() {
+
+        Long transactionId = 1L;
+
+        Transaction existingTransaction = new Transaction();
+
+        Transaction updatedTransaction = new Transaction();
+        updatedTransaction.setAmount(new BigDecimal("1200"));
+        updatedTransaction.setDescription("Updated expense");
+
+        when(transactionRepository.findById(transactionId))
+                .thenReturn(java.util.Optional.of(existingTransaction));
+
+        when(transactionRepository.save(existingTransaction))
+                .thenReturn(existingTransaction);
+
+        Transaction result = transactionService.updateTransaction(
+                transactionId, updatedTransaction);
+
+        assertEquals(new BigDecimal("1200"), result.getAmount());
+        assertEquals("Updated expense", result.getDescription());
+
+        verify(transactionRepository).findById(transactionId);
+        verify(transactionRepository).save(existingTransaction);
+    }
 }
