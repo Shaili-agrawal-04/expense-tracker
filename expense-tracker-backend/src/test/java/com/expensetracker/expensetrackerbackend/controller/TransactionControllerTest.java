@@ -85,4 +85,16 @@ class TransactionControllerTest {
         verify(transactionService).updateTransaction(
                 eq(1L), any(Transaction.class));
     }
+    @Test
+    void getAllTransactionsWhenEmptyTest() throws Exception {
+
+        when(transactionService.getAllTransactions())
+                .thenReturn(java.util.Collections.emptyList());
+
+        mockMvc.perform(get("/api/transactions"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
+
+        verify(transactionService).getAllTransactions();
+    }
 }
