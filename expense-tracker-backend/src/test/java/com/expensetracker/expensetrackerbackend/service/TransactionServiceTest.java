@@ -110,4 +110,17 @@ class TransactionServiceTest {
         verify(transactionRepository).findById(transactionId);
         verify(transactionRepository, never()).save(any(Transaction.class));
     }
+    @Test
+    void getAllTransactionsWhenEmptyTest() {
+
+        when(transactionRepository.findAll())
+                .thenReturn(java.util.Collections.emptyList());
+
+        java.util.List<Transaction> result =
+                transactionService.getAllTransactions();
+
+        assertEquals(0, result.size());
+
+        verify(transactionRepository).findAll();
+    }
 }
