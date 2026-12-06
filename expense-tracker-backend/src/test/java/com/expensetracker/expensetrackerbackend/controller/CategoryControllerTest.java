@@ -32,4 +32,26 @@ class CategoryControllerTest {
 
         verify(categoryService).getAllCategories();
     }
+    @Test
+    void createCategoryTest() throws Exception {
+
+        when(categoryService.saveCategory(any(
+                com.expensetracker.expensetrackerbackend.entity.Category.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        mockMvc.perform(post("/api/categories")
+                        .contentType("application/json")
+                        .content("""
+                            {
+                                "name": "Food",
+                                "type": "EXPENSE"
+                            }
+                            """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Food"))
+                .andExpect(jsonPath("$.type").value("EXPENSE"));
+
+        verify(categoryService).saveCategory(any(
+                com.expensetracker.expensetrackerbackend.entity.Category.class));
+    }
 }
