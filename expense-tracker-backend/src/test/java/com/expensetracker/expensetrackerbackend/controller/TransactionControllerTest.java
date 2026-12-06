@@ -107,4 +107,14 @@ class TransactionControllerTest {
 
         verifyNoInteractions(transactionService);
     }
+    @Test
+    void updateTransactionWithInvalidJsonTest() throws Exception {
+
+        mockMvc.perform(put("/api/transactions/1")
+                        .contentType("application/json")
+                        .content("{ invalid json"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(transactionService);
+    }
 }
