@@ -1,5 +1,6 @@
 package com.expensetracker.expensetrackerbackend.service;
-
+import com.expensetracker.expensetrackerbackend.entity.Category;
+import com.expensetracker.expensetrackerbackend.entity.CategoryType;
 import com.expensetracker.expensetrackerbackend.entity.Transaction;
 import com.expensetracker.expensetrackerbackend.repository.TransactionRepository;
 import org.junit.jupiter.api.Test;
@@ -69,11 +70,18 @@ class TransactionServiceTest {
 
         Long transactionId = 1L;
 
+        Category category = new Category();
+        category.setName("Food");
+        category.setType(CategoryType.EXPENSE);
+
         Transaction existingTransaction = new Transaction();
 
         Transaction updatedTransaction = new Transaction();
         updatedTransaction.setAmount(new BigDecimal("1200"));
         updatedTransaction.setDescription("Updated expense");
+        updatedTransaction.setCategory(category);
+        updatedTransaction.setTransactionDate(
+                java.time.LocalDate.of(2026, 12, 6));
 
         when(transactionRepository.findById(transactionId))
                 .thenReturn(java.util.Optional.of(existingTransaction));
@@ -86,6 +94,10 @@ class TransactionServiceTest {
 
         assertEquals(new BigDecimal("1200"), result.getAmount());
         assertEquals("Updated expense", result.getDescription());
+        assertEquals(category, result.getCategory());
+        assertEquals(
+                java.time.LocalDate.of(2026, 12, 6),
+                result.getTransactionDate());
 
         verify(transactionRepository).findById(transactionId);
         verify(transactionRepository).save(existingTransaction);
