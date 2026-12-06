@@ -55,4 +55,13 @@ class TransactionServiceTest {
 
         verify(transactionRepository).findAll();
     }
+    @Test
+    void deleteTransactionTest() {
+
+        Long transactionId = 1L;
+
+        transactionService.deleteTransaction(transactionId);
+
+        verify(transactionRepository).deleteById(transactionId);
+    }
 }
