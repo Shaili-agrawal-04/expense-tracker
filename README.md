@@ -58,3 +58,28 @@ spring.datasource.password=Star@Cloud94!Forest
 ## Developer
 
 Developed as a BCA college minor project.
+## How to Run the Project
+
+### Prerequisites
+- Java JDK
+- IntelliJ IDEA
+- MySQL Server
+- Maven
+
+### 1. Start the Backend
+1. Open the `expense-tracker-backend` project in IntelliJ IDEA.
+2. Configure the MySQL database connection.
+3. Run the main Spring Boot application.
+4. The backend runs on `http://localhost:8081`.
+
+### 2. Start the Frontend
+1. Open the `expense-tracker` project in IntelliJ IDEA.
+2. Run its main Spring Boot application.
+3. The frontend runs on `http://localhost:8080`.
+
+### 3. Open the Application
+Open your browser and visit:
+
+`http://localhost:8080`
+
+Register an account or log in to use the Expense Tracker.
