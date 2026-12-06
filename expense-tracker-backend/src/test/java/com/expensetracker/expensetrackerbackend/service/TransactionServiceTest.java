@@ -90,4 +90,24 @@ class TransactionServiceTest {
         verify(transactionRepository).findById(transactionId);
         verify(transactionRepository).save(existingTransaction);
     }
+    @Test
+    void updateTransactionNotFoundTest() {
+
+        Long transactionId = 99L;
+
+        when(transactionRepository.findById(transactionId))
+                .thenReturn(java.util.Optional.empty());
+
+        RuntimeException exception =
+                org.junit.jupiter.api.Assertions.assertThrows(
+                        RuntimeException.class,
+                        () -> transactionService.updateTransaction(
+                                transactionId, new Transaction())
+                );
+
+        assertEquals("Transaction not found", exception.getMessage());
+
+        verify(transactionRepository).findById(transactionId);
+        verify(transactionRepository, never()).save(any(Transaction.class));
+    }
 }
