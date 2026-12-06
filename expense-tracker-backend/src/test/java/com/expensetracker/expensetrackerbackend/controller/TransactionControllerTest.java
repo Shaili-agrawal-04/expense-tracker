@@ -135,4 +135,27 @@ class TransactionControllerTest {
 
         verify(transactionService).getAllTransactions();
     }
+    @Test
+    void createTransactionReturnsIdTest() throws Exception {
+
+        Transaction savedTransaction = new Transaction();
+        savedTransaction.setId(1L);
+        savedTransaction.setAmount(new java.math.BigDecimal("500"));
+        savedTransaction.setDescription("Food expense");
+
+        when(transactionService.saveTransaction(any(Transaction.class)))
+                .thenReturn(savedTransaction);
+
+        mockMvc.perform(post("/api/transactions")
+                        .contentType("application/json")
+                        .content("""
+                            {
+                                "amount": 500,
+                                "description": "Food expense"
+                            }
+                            """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.amount").value(500));
+    }
 }
