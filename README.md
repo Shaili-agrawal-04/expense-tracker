@@ -83,3 +83,13 @@ Open your browser and visit:
 `http://localhost:8080`
 
 Register an account or log in to use the Expense Tracker.
+## Application Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Registration Page
+![Registration Page](screenshots/register.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
